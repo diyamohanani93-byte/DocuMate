@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DocuMate | Document Organizer</title>
+
+    <!-- CSS CONNECTION -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<!-- Navigation Bar -->
+<header>
+    <div class="logo">DocuMate</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#documents">My Documents</a>
+        <a href="#upload">Upload</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <!-- Welcome Section -->
+    <section class="welcome" id="home">
+        <h1>My Digital Documents</h1>
+
+        <p>
+            Keep your important documents organized
+            and easy to find.
+        </p>
+    </section>
+
+    <!-- Dashboard Statistics -->
+    <section class="statistics">
+
+        <div class="stat-box">
+            <p>Total Documents</p>
+            <h2 id="totalCount">0</h2>
+        </div>
+
+        <div class="stat-box">
+            <p>Academic</p>
+            <h2 id="academicCount">0</h2>
+        </div>
+
+        <div class="stat-box">
+            <p>Certificates</p>
+            <h2 id="certificateCount">0</h2>
+        </div>
+
+        <div class="stat-box">
+            <p>Personal</p>
+            <h2 id="personalCount">0</h2>
+        </div>
+
+    </section>
+
+    <!-- Upload Section -->
+    <section class="upload-section" id="upload">
+
+        <h2>Upload a Document</h2>
+
+        <p class="subtitle">
+            Select a file and choose its category.
+        </p>
+
+        <form id="uploadForm">
+
+            <div class="form-group">
+
+                <label for="fileInput">Choose Document</label>
+
+                <input
+                        type="file"
+                        id="fileInput"
+                        accept=".pdf,.jpg,.jpeg,.png"
+                        required
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="category">Document Category</label>
+
+                <select id="category">
+
+                    <option value="Academic">Academic</option>
+
+                    <option value="Certificates">
+                        Certificates
+                    </option>
+
+                    <option value="Personal">Personal</option>
+
+                    <option value="Internship">Internship</option>
+
+                    <option value="Other">Other</option>
+
+                </select>
+
+            </div>
+
+            <button type="submit" class="primary-btn">
+                Upload Document
+            </button>
+
+        </form>
+
+        <p id="message"></p>
+
+    </section>
+
+    <!-- Documents Section -->
+    <section class="documents-section" id="documents">
+
+        <div class="section-heading">
+
+            <h2>My Documents</h2>
+
+            <span id="documentCount">0 documents</span>
+
+        </div>
+
+        <!-- Search and Filter -->
+        <div class="search-area">
+
+            <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search by document name..."
+            >
+
+            <select id="filterCategory">
+
+                <option value="All">All Categories</option>
+
+                <option value="Academic">Academic</option>
+
+                <option value="Certificates">Certificates</option>
+
+                <option value="Personal">Personal</option>
+
+                <option value="Internship">Internship</option>
+
+                <option value="Other">Other</option>
+
+            </select>
+
+        </div>
+
+        <!-- Uploaded Documents Appear Here -->
+        <div class="document-list" id="documentList">
+
+            <p class="empty-message">
+                No documents uploaded yet.
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- Preview Window -->
+<div class="modal" id="previewModal">
+
+    <div class="modal-content">
+
+        <div class="modal-heading">
+
+            <h3 id="previewTitle">Document Preview</h3>
+
+            <button
+                    type="button"
+                    id="closePreview"
+                    class="close-btn"
+            >
+                Close
+            </button>
+
+        </div>
+
+        <div id="previewBody" class="preview-body"></div>
+
+    </div>
+
+</div>
+
+<!-- Footer -->
+<footer>
+    <p>DocuMate | Personal Digital Document Organizer</p>
+    <p>Semester End Project</p>
+</footer>
+
+<!-- JAVASCRIPT CONNECTION -->
+<script src="js/script.js"></script>
+
+</body>
+</html>
